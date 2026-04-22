@@ -7,12 +7,52 @@ import java.util.List;
 @Entity
 public class Foyer {
 
-    @Id
+    public Long getIdFoyer() {
+		return idFoyer;
+	}
+
+	public void setIdFoyer(Long idFoyer) {
+		this.idFoyer = idFoyer;
+	}
+
+	public String getNomFoyer() {
+		return nomFoyer;
+	}
+
+	public void setNomFoyer(String nomFoyer) {
+		this.nomFoyer = nomFoyer;
+	}
+
+	public Long getCapaciteFoyer() {
+		return capaciteFoyer;
+	}
+
+	public void setCapaciteFoyer(Long capaciteFoyer) {
+		this.capaciteFoyer = capaciteFoyer;
+	}
+
+	public Universite getUniversite() {
+		return universite;
+	}
+
+	public void setUniversite(Universite universite) {
+		this.universite = universite;
+	}
+
+	public List<Bloc> getBlocs() {
+		return blocs;
+	}
+
+	public void setBlocs(List<Bloc> blocs) {
+		this.blocs = blocs;
+	}
+
+	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idFoyer;
 
     private String nomFoyer;
-    private Long capacite;
+    private Long capaciteFoyer;
 
     @OneToOne
     @JoinColumn(name = "id_universite")
